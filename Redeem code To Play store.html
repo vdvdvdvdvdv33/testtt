@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random Redeem Code</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-top: 50px;
+        padding: 0 10px;
+    }
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+        margin: 10px;
+        cursor: pointer;
+    }
+    .note {
+        margin-top: 20px;
+        font-size: 14px;
+        color: #555;
+    }
+</style>
+</head>
+<body>
+    <h2>Random Redeem Code</h2>
+    <p id="codeDisplay">Click below to redeem a code:</p>
+    <button onclick="redeemCode()">Redeem on Play Store</button>
+    <button onclick="copyReview()">Copy Random Review</button>
+
+    <p class="note">Install and use the app for at least 2 minutes.</p>
+    <p class="note">Note: Do not uninstall the app for at least 1 day.</p>
+
+    <script>
+        // Load used codes from localStorage
+        var usedCodes = JSON.parse(localStorage.getItem("usedRedeemCodes") || "[]");
+
+        // All redeem codes (updated list)
+        var redeemCodes = [
+            'VJZY6Z5S0DJVDFK5KUP2ZSA',
+            '70L5UL5NMFXW66E0TUBZ3SX',
+            '3CW2QWYNRD3TS7GFV22WGR2',
+            'Q9RDPL41BVSFUE2BTESWW0A',
+            'Q7HCB0BKX8NVT0WXNHHHT3M',
+            '61KXKJE5QE60M7T60M95Q1G',
+            'M2CFSMRWU9FLC3S5608E9VA',
+            'VESY0KN1TVQEY4NPCZG8HSF',
+            'AY1N4M8M5H91GALU2XACZ1H',
+            'ZCGZJB4C5KXEGE31HJ5QV2P',
+            'JYNWRV52Z1H9BHG5KQ094GJ',
+            '39R7PLCL5VW8P1MRQDMKJ27',
+            'MHRGYWD8HDTBW74WEH2P5MA',
+            'Z3HAELXU8WQJ09AL42RC476',
+            'BP8PUZ07A5FXATKM5WNVSP6',
+            'NQ3BTAKTPTE9SMK67JS6JVT',
+            'WNTBWJ6KH338D0W71Y73DR9',
+            'G75E30GW7WK1MA7M8ZLMC77',
+            '9192UEG0GBX4DET5VXHSZ5J',
+            'GEMKF7YPPEXZMPS8VXXU50A',
+            '85T7MNCE59EDBYCTG4L0ZXD',
+            'HXYQ0467APESLSD7VCQ1AHQ',
+            'L9S6QJJG88Q40HB5TLZB3WF',
+            'HKPS95ECVJXQ4PP23RDV6LB',
+            'K1MU8UEUBYC9YRRT9ZDUK06',
+            'YFZHGXTTUQ199ANQVM7MAFG',
+            '5NQ0JUMX5L9ZHLUWJF6WX9C',
+            'KZYUZASM3KNRUW7R7ZSQKVG',
+            'ZKTENUWJBY2ZLQ8NBBK01VT',
+            '2CYBZDAZ4EHAC2U06A0HHHL',
+            '31P2SGCLLT442GZXBUB0TGC',
+            'HDHS71BT2SG10J5QQHVAPFW',
+            'QGF42F78PMHLLVED4BC0XS8',
+            'GKNXA4AKWEXUVEQTUY2T41V',
+            'HA21H5BVWJD6QMWU50FX47L',
+            'XCLNX3BRH46G3SL28CBVWZ6',
+            'QHK2T56P7ZTS72FHL11JE1C',
+            'ZQ99XL89L7WRUCH3Q6E2MU5',
+            'TB4J2ADZF2Q2XRRG50GT5WE'
+        ];
+
+        // Remove codes that are already used
+        redeemCodes = redeemCodes.filter(function(code) {
+            return !usedCodes.includes(code);
+        });
+
+        var reviews = [
+            "This app has made my daily note-taking so smooth. It stays fast even with many folders, and the fact that everything is offline gives real peace of mind.",
+            "I like how simple the interface is. No ads or distractions. Just clean notes and quick access to everything I saved. The folder system is especially helpful.",
+            "The offline mode is the best part for me. I do not need to worry about syncing or losing privacy. Everything works instantly and stays on my phone.",
+            "I use this app every day for my college notes. The layout is neat, the search is quick, and the reminders help me stay on track without missing anything.",
+            "This is one of the few apps that focuses on privacy first. The fingerprint lock works well and feels reliable. Great choice for anyone who values security.",
+            "I like how easy it is to organize notes. Labels, colors, and folders make everything simple to arrange. The app stays fast even with a lot of notes.",
+            "The reading mode is surprisingly good. I use it to read long notes without interruptions. The full screen and brightness options make it very comfortable.",
+            "The app icon options are fun. I changed it to match my phone theme. The dark mode looks clean and is easy on the eyes during late night use.",
+            "I appreciate that this app does not require an account. I just installed it and started writing. Backing up notes is also simple. Overall it feels trustworthy.",
+            "The search feature is accurate. It finds text inside long notes quickly. This saves me a lot of time when I need to look up something I wrote months ago.",
+            "I needed a lightweight notes app for work, and this one is perfect. It opens instantly and lets me write without delays. The quick note shortcut is excellent.",
+            "The folder and subfolder system helps me keep different subjects organized. It feels like using a real notebook but much faster and more flexible. Very helpful app.",
+            "I like that the app remembers my cursor position when reopening a note. It saves time and lets me continue writing exactly where I left off.",
+            "This app is simple but powerful. The design is clean, and everything is placed logically. Even the reminders work perfectly without requiring online access. Very useful.",
+            "Merging notes is a feature I did not know I needed. It helped me combine my scattered ideas into one proper document. Great implementation and very smooth.",
+            "The best part is how smooth scrolling feels in long notes. There is no lag at all. The text remains readable and clear even with big paragraphs.",
+            "I use it mainly for writing personal thoughts. The lock feature works perfectly and gives me confidence that no one can open my private notes.",
+            "The widgets are very helpful. I keep one on my home screen to create notes quickly. It saves time and helps me capture ideas before I forget them.",
+            "This app is excellent for students. It is clean, organized, and distraction free. I store all my class notes here, and the search makes revision easy.",
+            "I love how everything stays offline. There is no need to sign in or worry about data leaks. The app focuses on privacy without sacrificing speed.",
+            "The customizable sorting options let me arrange notes exactly how I want. It feels like the app adapts to my workflow instead of forcing a fixed layout.",
+            "I find the app extremely reliable. It has never crashed, even with many notes. The performance is impressive considering that everything works locally on the device.",
+            "The share-to-note feature is one of my favorites. I can save text from any app instantly. It makes collecting information very convenient.",
+            "The labels feature is very flexible. I like how I can filter notes using inclusive or exclusive modes. It helps me find exactly what I need.",
+            "I use the black theme most of the time. It looks modern and saves battery. The overall design feels calm and easy to read during long sessions.",
+            "Undo and redo while typing is a lifesaver. I often make quick changes, and this feature makes editing notes much easier. Simple but very useful.",
+            "The app is great for planning. I pin important notes and check them throughout the day. It keeps me organized without overwhelming me with options.",
+            "The reminder system is straightforward. I set exact times for tasks and the notifications always arrive on time. It works well even without internet.",
+            "I appreciate how light this app feels on the phone. It opens instantly and does not drain the battery. Perfect for someone who takes notes all day.",
+            "The multi-selection feature makes cleaning up old notes easy. I can archive or move several items at once instead of doing it one by one.",
+            "The interface feels well balanced. There are many features, but everything is easy to find and understand. The learning curve is almost zero.",
+            "Exporting notes is simple. I backed up everything to my drive in seconds. This kind of control makes me trust the app more because nothing is locked inside.",
+            "The default font options are nice. I use the monospace style for coding notes and it looks very clean and organized.",
+            "The app handles long notes really well. I wrote pages of content and it still felt smooth when scrolling or editing. Very reliable performance.",
+            "One thing I appreciate is no unwanted notifications. The app stays quiet unless I set a reminder. It respects attention and keeps the workspace clean.",
+            "The grid and list view options are helpful. I switch between them depending on the type of notes I am working with. Both modes look neat.",
+            "This app is perfect for personal journaling. It is private, offline, and feels comfortable to write in every day. The layout keeps everything organized naturally.",
+            "I use the app to store recipes. The folder structure and search make it easy to find something quickly. The simple interface keeps everything clear and readable.",
+            "The ability to copy or duplicate notes between folders helps a lot. I use it to create templates for repeated tasks. Very thoughtful feature.",
+            "Reminders inside notes are a great addition. I often forget small tasks, and having them inside my writing helps me stay more disciplined.",
+            "I like that the app supports many languages. It makes it more accessible for people who do not use English daily. Very considerate design choice.",
+            "The archive feature helps me separate active notes from old ones. Instead of deleting, I store them away neatly. It keeps my dashboard uncluttered.",
+            "The app feels trustworthy. No ads, no signup, no unnecessary permissions. It focuses only on notes and does that job really well. Worth installing.",
+            "Reading mode is refreshing. It hides all editing tools and lets me focus on the text comfortably. Very helpful for long study notes.",
+            "The app loads instantly even on my older device. It shows that the developers optimized everything well. Most note apps feel heavy, but this one does not.",
+            "Pinning notes is a small feature but extremely helpful. I keep my important lists at the top. It helps me manage tasks without switching between apps.",
+            "The color labels give a nice visual structure. I can recognize categories quickly just by the color. It makes browsing notes much faster.",
+            "I like how the search also checks inside folder names and labels. It feels very complete. I never have trouble finding anything.",
+            "The app is great for quick writing. I use the shortcut in the quick settings to jot down thoughts immediately. It is faster than opening a full notes app.",
+            "The reminder summary page is useful. It lets me see all upcoming reminders in one place. This helps me plan my day better and avoid missing tasks.",
+            "The app feels polished. Every button, animation, and screen transition is smooth. It feels like a premium notes tool without any cost or ads.",
+            "I like how simple the backup feature is. Just one tap and everything is saved. It gives confidence that my notes will never be lost.",
+            "The ability to restore notes easily is great. I changed my phone recently and the process was stress free. Everything came back exactly as before.",
+            "I use this app to track daily habits. It is easy to update notes and check progress. The app stays quick and responsive throughout.",
+            "The note icons are a nice touch. They help me visually identify the type of content inside each note. It keeps my workspace tidy.",
+            "The app is ideal for long study sessions. Reading mode with full screen and adjusted brightness makes revision comfortable without straining my eyes.",
+            "I like how well the app handles organization. Folders, subfolders, and labels give complete control. It feels like managing files on a computer but simpler.",
+            "The focus on privacy makes this app stand out. No hidden data collection or online sync. It gives a strong sense of personal control.",
+            "I often use the duplicate feature to create multiple versions of my project notes. It helps me track improvements without losing the original idea.",
+            "Overall, this is one of the most reliable note apps I have used. Offline, fast, clean, and secure. It feels like a tool designed for real work."
+        ];
+
+        function redeemCode() {
+            if (redeemCodes.length === 0) {
+                document.getElementById('codeDisplay').innerHTML = 'No more codes available!';
+                return;
+            }
+
+            var randomIndex = Math.floor(Math.random() * redeemCodes.length);
+            var randomCode = redeemCodes.splice(randomIndex, 1)[0];
+
+            // Save used code in memory and localStorage
+            usedCodes.push(randomCode);
+            localStorage.setItem("usedRedeemCodes", JSON.stringify(usedCodes));
+
+            document.getElementById('codeDisplay').innerHTML = 'Redeem code: ' + randomCode;
+
+            var playStoreLink = 'https://play.google.com/redeem?code=' + randomCode;
+            window.open(playStoreLink, '_blank');
+        }
+
+        function copyReview() {
+            var randomIndex = Math.floor(Math.random() * reviews.length);
+            var randomReview = reviews[randomIndex];
+
+            var tempTextarea = document.createElement('textarea');
+            tempTextarea.value = randomReview;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextarea);
+
+            alert('Copied review to clipboard: ' + randomReview);
+        }
+    </script>
+</body>
+</html>
