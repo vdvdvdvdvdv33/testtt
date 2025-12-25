@@ -1,185 +1,695 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Random Redeem Code</title>
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        text-align: center;
-        margin-top: 50px;
-        padding: 0 10px;
-    }
-    button {
-        padding: 10px 20px;
-        font-size: 16px;
-        margin: 10px;
-        cursor: pointer;
-    }
-    .note {
-        margin-top: 20px;
-        font-size: 14px;
-        color: #555;
-    }
-</style>
-</head>
-<body>
-    <h2>Random Redeem Code</h2>
-    <p id="codeDisplay">Click below to redeem a code:</p>
-    <button onclick="redeemCode()">Redeem on Play Store</button>
-    <button onclick="copyReview()">Copy Random Review</button>
 
-    <p class="note">Install and use the app for at least 2 minutes.</p>
-    <p class="note">Note: Do not uninstall the app for at least 1 day.</p>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Redeem Code</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated background particles */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 20s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 550px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 15px;
+            text-align: center;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            letter-spacing: -0.5px;
+        }
+
+        #codeDisplay {
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin: 30px 0;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            text-align: center;
+            transition: all 0.3s ease;
+            word-break: break-all;
+        }
+
+        #codeDisplay:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        button {
+            position: relative;
+            padding: 18px 32px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #ffffff;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 32px rgba(102, 126, 234, 0.5);
+        }
+
+        button:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        button:nth-child(2) {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            box-shadow: 0 8px 24px rgba(240, 147, 251, 0.4);
+        }
+
+        button:nth-child(2):hover {
+            box-shadow: 0 12px 32px rgba(240, 147, 251, 0.5);
+        }
+
+        .notes {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .note {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin: 12px 0;
+            padding-left: 25px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .note::before {
+            content: '•';
+            position: absolute;
+            left: 8px;
+            color: #f093fb;
+            font-size: 1.3rem;
+            line-height: 1.4;
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            color: #ffffff;
+            padding: 18px 28px;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-weight: 500;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            z-index: 1000;
+            transition: bottom 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            max-width: 90%;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .toast.show {
+            bottom: 30px;
+        }
+
+        /* Responsive design - Mobile First Approach */
+
+        /* Extra small devices (320px - 480px) */
+        @media (max-width: 480px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            .container {
+                padding: 30px 20px;
+                border-radius: 20px;
+                box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            }
+
+            h2 {
+                font-size: 1.75rem;
+                margin-bottom: 10px;
+            }
+
+            #codeDisplay {
+                font-size: 0.9rem;
+                padding: 18px;
+                min-height: 70px;
+                border-radius: 15px;
+                margin: 20px 0;
+            }
+
+            button {
+                padding: 14px 24px;
+                font-size: 0.95rem;
+                border-radius: 12px;
+                /* Touch-friendly tap targets */
+                min-height: 48px;
+            }
+
+            .button-group {
+                gap: 12px;
+                margin: 20px 0;
+            }
+
+            .notes {
+                margin-top: 20px;
+                padding-top: 20px;
+            }
+
+            .note {
+                font-size: 0.813rem;
+                margin: 10px 0;
+                padding-left: 22px;
+            }
+
+            .note::before {
+                font-size: 1.1rem;
+                left: 6px;
+            }
+
+            .toast {
+                padding: 14px 20px;
+                font-size: 0.9rem;
+                bottom: -100px;
+            }
+
+            .toast.show {
+                bottom: 20px;
+            }
+        }
+
+        /* Small devices (481px - 600px) */
+        @media (min-width: 481px) and (max-width: 600px) {
+            body {
+                padding: 20px 15px;
+            }
+
+            .container {
+                padding: 40px 25px;
+                border-radius: 25px;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            #codeDisplay {
+                font-size: 1rem;
+                padding: 20px;
+                min-height: 75px;
+            }
+
+            button {
+                padding: 16px 28px;
+                font-size: 1rem;
+                min-height: 50px;
+            }
+
+            .note {
+                font-size: 0.875rem;
+            }
+        }
+
+        /* Tablets - Portrait (601px - 768px) */
+        @media (min-width: 601px) and (max-width: 768px) {
+            .container {
+                max-width: 520px;
+                padding: 45px 35px;
+            }
+
+            h2 {
+                font-size: 2.25rem;
+            }
+
+            #codeDisplay {
+                font-size: 1.1rem;
+                padding: 22px;
+            }
+
+            button {
+                padding: 17px 30px;
+                font-size: 1.05rem;
+            }
+        }
+
+        /* Tablets - Landscape & Small Desktops (769px - 1024px) */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .container {
+                max-width: 600px;
+            }
+
+            h2 {
+                font-size: 2.75rem;
+            }
+        }
+
+        /* Large desktops (1025px+) */
+        @media (min-width: 1025px) {
+            .container {
+                max-width: 650px;
+            }
+
+            h2 {
+                font-size: 3rem;
+            }
+
+            button:hover {
+                transform: translateY(-4px) scale(1.03);
+            }
+        }
+
+        /* Landscape mode optimizations for small devices */
+        @media (max-height: 500px) and (orientation: landscape) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 25px 30px;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+                margin-bottom: 10px;
+            }
+
+            #codeDisplay {
+                margin: 15px 0;
+                padding: 15px;
+                min-height: 60px;
+            }
+
+            .button-group {
+                margin: 15px 0;
+                gap: 10px;
+            }
+
+            button {
+                padding: 12px 24px;
+                font-size: 0.9rem;
+            }
+
+            .notes {
+                margin-top: 15px;
+                padding-top: 15px;
+            }
+
+            .note {
+                margin: 8px 0;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Touch device optimizations */
+        @media (hover: none) and (pointer: coarse) {
+
+            /* Disable hover effects on touch devices */
+            button::before {
+                display: none;
+            }
+
+            button:hover {
+                transform: none;
+            }
+
+            #codeDisplay:hover {
+                transform: none;
+            }
+
+            /* Add touch feedback */
+            button:active {
+                transform: scale(0.97);
+                transition: transform 0.1s;
+            }
+
+            /* Larger touch targets */
+            button {
+                min-height: 52px;
+            }
+        }
+
+        /* iOS safe area support */
+        @supports (padding: max(0px)) {
+            body {
+                padding-left: max(20px, env(safe-area-inset-left));
+                padding-right: max(20px, env(safe-area-inset-right));
+                padding-top: max(20px, env(safe-area-inset-top));
+                padding-bottom: max(20px, env(safe-area-inset-bottom));
+            }
+
+            .toast.show {
+                bottom: max(30px, env(safe-area-inset-bottom));
+            }
+        }
+
+        /* High DPI displays */
+        @media (-webkit-min-device-pixel-ratio: 2),
+        (min-resolution: 192dpi) {
+            button {
+                border: 0.5px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .container {
+                border: 0.5px solid rgba(255, 255, 255, 0.2);
+            }
+        }
+
+        /* Reduce motion for accessibility */
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .particle {
+                display: none;
+            }
+        }
+
+        /* Dark mode support (for devices with dark mode preference) */
+        @media (prefers-color-scheme: dark) {
+            .container {
+                background: rgba(255, 255, 255, 0.12);
+                border: 1px solid rgba(255, 255, 255, 0.25);
+            }
+
+            #codeDisplay {
+                background: rgba(255, 255, 255, 0.18);
+                border: 1px solid rgba(255, 255, 255, 0.3);
+            }
+        }
+
+
+        /* Pulse animation for code display */
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
+            }
+        }
+
+        .code-revealed {
+            animation: pulse 1.5s ease-out;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background particles -->
+    <script>
+        // Create floating particles
+        for (let i = 0; i < 15; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.width = Math.random() * 60 + 20 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+            document.body.appendChild(particle);
+        }
+    </script>
+
+    <div class="container">
+        <h2>🎁 Redeem Code</h2>
+        <div id="codeDisplay">Click below to redeem a code</div>
+
+        <div class="button-group">
+            <button onclick="redeemCode()">🎮 Redeem on Play Store</button>
+            <button onclick="copyReview()">⭐ Copy Random Review</button>
+        </div>
+
+        <div class="notes">
+            <div class="note">Install and use the app for at least 2 minutes</div>
+            <div class="note">Do not uninstall the app for at least 1 day</div>
+        </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast"></div>
 
     <script>
-        // Load used codes from localStorage
+        // Load used codes
         var usedCodes = JSON.parse(localStorage.getItem("usedRedeemCodes") || "[]");
 
-        // All redeem codes (updated list)
+        // Updated Redeem Codes
         var redeemCodes = [
-            'VJZY6Z5S0DJVDFK5KUP2ZSA',
-            '70L5UL5NMFXW66E0TUBZ3SX',
-            '3CW2QWYNRD3TS7GFV22WGR2',
-            'Q9RDPL41BVSFUE2BTESWW0A',
-            'Q7HCB0BKX8NVT0WXNHHHT3M',
-            '61KXKJE5QE60M7T60M95Q1G',
-            'M2CFSMRWU9FLC3S5608E9VA',
-            'VESY0KN1TVQEY4NPCZG8HSF',
-            'AY1N4M8M5H91GALU2XACZ1H',
-            'ZCGZJB4C5KXEGE31HJ5QV2P',
-            'JYNWRV52Z1H9BHG5KQ094GJ',
-            '39R7PLCL5VW8P1MRQDMKJ27',
-            'MHRGYWD8HDTBW74WEH2P5MA',
-            'Z3HAELXU8WQJ09AL42RC476',
-            'BP8PUZ07A5FXATKM5WNVSP6',
-            'NQ3BTAKTPTE9SMK67JS6JVT',
-            'WNTBWJ6KH338D0W71Y73DR9',
-            'G75E30GW7WK1MA7M8ZLMC77',
-            '9192UEG0GBX4DET5VXHSZ5J',
-            'GEMKF7YPPEXZMPS8VXXU50A',
-            '85T7MNCE59EDBYCTG4L0ZXD',
-            'HXYQ0467APESLSD7VCQ1AHQ',
-            'L9S6QJJG88Q40HB5TLZB3WF',
-            'HKPS95ECVJXQ4PP23RDV6LB',
-            'K1MU8UEUBYC9YRRT9ZDUK06',
-            'YFZHGXTTUQ199ANQVM7MAFG',
-            '5NQ0JUMX5L9ZHLUWJF6WX9C',
-            'KZYUZASM3KNRUW7R7ZSQKVG',
-            'ZKTENUWJBY2ZLQ8NBBK01VT',
-            '2CYBZDAZ4EHAC2U06A0HHHL',
-            '31P2SGCLLT442GZXBUB0TGC',
-            'HDHS71BT2SG10J5QQHVAPFW',
-            'QGF42F78PMHLLVED4BC0XS8',
-            'GKNXA4AKWEXUVEQTUY2T41V',
-            'HA21H5BVWJD6QMWU50FX47L',
-            'XCLNX3BRH46G3SL28CBVWZ6',
-            'QHK2T56P7ZTS72FHL11JE1C',
-            'ZQ99XL89L7WRUCH3Q6E2MU5',
-            'TB4J2ADZF2Q2XRRG50GT5WE'
+            "2RYHTURW4A49MB5TSLKC466", "F716F1JX0PFEGQU5JA6908G", "VMA8N5TCV4K5UTQZNMW1EXG", "MPDSW1J59FMZWXSC1RT9NTS",
+            "EJ7DN54GA9Y7VBLSGTLTM79", "9ZQEFEHQ34R17MQFQQMWXCY", "J7HZ8QAG9GN5A9QCL958RFK", "06K7J5353X161YK5KN5MD0U",
+            "LA207YPXTCXFLFHC1JSNBL5", "AN6PXC7NUKQM42Y6G13RRGM", "C7FKTY34ASEXEJWB4PLPBJK", "QXKHS9S52G75PXE3WS6EYCX",
+            "9R1JF8HKXWM7Z8AMY3UWCC5", "06E7T0ZAJ1DGPJWKCW39AW0", "PHJXVFTSBMR5LV7QJGZEF3H", "81FN5X6Q3LRBRA1WSJ3AXBP",
+            "EN3HH3H62N42WK83NE7K9BJ", "714ZJWK60CG54YA5F7N9129", "YDUCY27EZ2X7NCZ0X2GKC5V", "LN8BHN6BRWCL9TFNV7CKWED",
+            "3294NKJ5KASQAZZF58Q221E", "BCKEQDSND2LGJ1NVADLH8ZB", "3WQQHLR7KU9115TSTCX0N7X", "NFAC8SSANJX9X2JE4LL84VT",
+            "X0D8NDHXSS17DE96Y3EL8HA", "N5975GSXJD97EDDM74G5XYK", "4P09KWMA1MYXYLNA3ML5WUQ", "KMZ4AK9KPRNMLNWAERFH4US",
+            "508SMUE191T1QWC9LVL6H5H", "NGQDNMN2M5KV15BHRRQNHR9", "RFWJA0REPMSAYP2X8WPQEEV", "02KHADCMZR7YBAFA46J3E8W",
+            "MMP9VD0YPMANKZFPZJ7SUBB", "P6MPCJTGJ8ZBQMMWZ0AM7GT", "KQDK72VLS1BJE1WQLE0JLSH", "RXWFZKUQABE4121KLCFMM7G",
+            "BW67U1NRW64677RVYTWKYEN", "RKDVNCTMZYKSU3T8T8CM9TA", "FH4T2ZTEAAB1GPRPTL697XX", "LSNDP6UYHEQ4M4EQHHP5FKE",
+            "L0DAN1VFUHK7NBEPH0K9KC2", "2MJAEA42V5LVQVNMXU93L3T", "Y9BDWCGRTASAVLQCRN8CVFA", "SD1FE8ZDL6BH351L0LNKBNW",
+            "WE3J10X6ZRJFMJ92J62UKQD", "UKT0XKGF9LEEY38MSRM3QWF", "3ZKBR3MRC9F7KFFQ1Z3AU2S", "Q9WLAH7USWSMZW3NQ67UBJ4",
+            "PNENT4G1FEFFL0AN4YZC98J", "PZ8EPSF5CLZQZ7SW29H3PGF", "M5VWD5C4CAM75WQ0DF88RDU", "U67J22W1YG4NTFQQJT4LDR6",
+            "1EM29A37U1E209MUJY1WKPM", "SJZ2DA22W0ZRDWQSSP8A4F1", "FJ1UUG3L14P1J6AT93AD9E6", "5DH2Z4DTPBQCHVV7UVN47W7",
+            "86Q74V583GSB1M61QEGTKY1", "3W5S5MAKBW1ARGUHPM0V7BZ", "XPQX1VBDSACGQQV7KJM3X0C", "3TQ9BSHT09GNDUJEG4YKNUY",
+            "29ZVEBXMU3ZX5MT4AAK8SC2", "SL0J8GCKDDN4LLLCUJ314SR", "USD2QGQJHJ71MGRU4PCJYZC", "6FXPMBJBWUUC0XQLT6YXK0M",
+            "2LL5H7UNXMPHYMHKNQUESK6", "07BC5UYWTGYRK81PBCB6Q8S", "6VXL1GV6YLCFQDW7U4G3WY2", "F4S8M74VCKVUWZW5GX13ER5",
+            "2MS8QVV0MK7DTM8EY7LHKY7", "SAAHZT5WD6K9T0BMBYG86ZF", "6YN1MNMP8DT4GQZVHGME7AX", "E3EDDDQSBCNR1XCXB1R5YKV",
+            "0TSJWS892XUTRCTL3LYVC2X", "S9T614UBRQBWB4FQSHXFLH7", "BT0MRXEBW7AMW667FCL50Q7", "380RM7D0P1W778PAKVJZHSB",
+            "S0Q29ZMAS7NL400PWER7VS0", "W25ULS3BG1R497AHHNVFLXH", "GFRJE8C8W2FFUVDCDK3ARDY", "KY28ASH2N6TYPW65Q76H2JL",
+            "Q3PL54S8ZW4863BLGWVPU6J", "QJ98ZA6QU3YAACYLQFY0R4G", "TLKMJVYJ4TZWKSE9GH6MG05", "FDXLX4XD8M3YAC3525RCZHV",
+            "9XCA4SHX694GNBB05NWPB55", "195WAAHCBFYETNUGAQ1J56B", "FLR6CP70ZEAC2MFQCEJWWVT"
         ];
 
-        // Remove codes that are already used
-        redeemCodes = redeemCodes.filter(function(code) {
-            return !usedCodes.includes(code);
-        });
+        // remove already used
+        redeemCodes = redeemCodes.filter(code => !usedCodes.includes(code));
 
+        // VPN Reviews
         var reviews = [
-            "This app has made my daily note-taking so smooth. It stays fast even with many folders, and the fact that everything is offline gives real peace of mind.",
-            "I like how simple the interface is. No ads or distractions. Just clean notes and quick access to everything I saved. The folder system is especially helpful.",
-            "The offline mode is the best part for me. I do not need to worry about syncing or losing privacy. Everything works instantly and stays on my phone.",
-            "I use this app every day for my college notes. The layout is neat, the search is quick, and the reminders help me stay on track without missing anything.",
-            "This is one of the few apps that focuses on privacy first. The fingerprint lock works well and feels reliable. Great choice for anyone who values security.",
-            "I like how easy it is to organize notes. Labels, colors, and folders make everything simple to arrange. The app stays fast even with a lot of notes.",
-            "The reading mode is surprisingly good. I use it to read long notes without interruptions. The full screen and brightness options make it very comfortable.",
-            "The app icon options are fun. I changed it to match my phone theme. The dark mode looks clean and is easy on the eyes during late night use.",
-            "I appreciate that this app does not require an account. I just installed it and started writing. Backing up notes is also simple. Overall it feels trustworthy.",
-            "The search feature is accurate. It finds text inside long notes quickly. This saves me a lot of time when I need to look up something I wrote months ago.",
-            "I needed a lightweight notes app for work, and this one is perfect. It opens instantly and lets me write without delays. The quick note shortcut is excellent.",
-            "The folder and subfolder system helps me keep different subjects organized. It feels like using a real notebook but much faster and more flexible. Very helpful app.",
-            "I like that the app remembers my cursor position when reopening a note. It saves time and lets me continue writing exactly where I left off.",
-            "This app is simple but powerful. The design is clean, and everything is placed logically. Even the reminders work perfectly without requiring online access. Very useful.",
-            "Merging notes is a feature I did not know I needed. It helped me combine my scattered ideas into one proper document. Great implementation and very smooth.",
-            "The best part is how smooth scrolling feels in long notes. There is no lag at all. The text remains readable and clear even with big paragraphs.",
-            "I use it mainly for writing personal thoughts. The lock feature works perfectly and gives me confidence that no one can open my private notes.",
-            "The widgets are very helpful. I keep one on my home screen to create notes quickly. It saves time and helps me capture ideas before I forget them.",
-            "This app is excellent for students. It is clean, organized, and distraction free. I store all my class notes here, and the search makes revision easy.",
-            "I love how everything stays offline. There is no need to sign in or worry about data leaks. The app focuses on privacy without sacrificing speed.",
-            "The customizable sorting options let me arrange notes exactly how I want. It feels like the app adapts to my workflow instead of forcing a fixed layout.",
-            "I find the app extremely reliable. It has never crashed, even with many notes. The performance is impressive considering that everything works locally on the device.",
-            "The share-to-note feature is one of my favorites. I can save text from any app instantly. It makes collecting information very convenient.",
-            "The labels feature is very flexible. I like how I can filter notes using inclusive or exclusive modes. It helps me find exactly what I need.",
-            "I use the black theme most of the time. It looks modern and saves battery. The overall design feels calm and easy to read during long sessions.",
-            "Undo and redo while typing is a lifesaver. I often make quick changes, and this feature makes editing notes much easier. Simple but very useful.",
-            "The app is great for planning. I pin important notes and check them throughout the day. It keeps me organized without overwhelming me with options.",
-            "The reminder system is straightforward. I set exact times for tasks and the notifications always arrive on time. It works well even without internet.",
-            "I appreciate how light this app feels on the phone. It opens instantly and does not drain the battery. Perfect for someone who takes notes all day.",
-            "The multi-selection feature makes cleaning up old notes easy. I can archive or move several items at once instead of doing it one by one.",
-            "The interface feels well balanced. There are many features, but everything is easy to find and understand. The learning curve is almost zero.",
-            "Exporting notes is simple. I backed up everything to my drive in seconds. This kind of control makes me trust the app more because nothing is locked inside.",
-            "The default font options are nice. I use the monospace style for coding notes and it looks very clean and organized.",
-            "The app handles long notes really well. I wrote pages of content and it still felt smooth when scrolling or editing. Very reliable performance.",
-            "One thing I appreciate is no unwanted notifications. The app stays quiet unless I set a reminder. It respects attention and keeps the workspace clean.",
-            "The grid and list view options are helpful. I switch between them depending on the type of notes I am working with. Both modes look neat.",
-            "This app is perfect for personal journaling. It is private, offline, and feels comfortable to write in every day. The layout keeps everything organized naturally.",
-            "I use the app to store recipes. The folder structure and search make it easy to find something quickly. The simple interface keeps everything clear and readable.",
-            "The ability to copy or duplicate notes between folders helps a lot. I use it to create templates for repeated tasks. Very thoughtful feature.",
-            "Reminders inside notes are a great addition. I often forget small tasks, and having them inside my writing helps me stay more disciplined.",
-            "I like that the app supports many languages. It makes it more accessible for people who do not use English daily. Very considerate design choice.",
-            "The archive feature helps me separate active notes from old ones. Instead of deleting, I store them away neatly. It keeps my dashboard uncluttered.",
-            "The app feels trustworthy. No ads, no signup, no unnecessary permissions. It focuses only on notes and does that job really well. Worth installing.",
-            "Reading mode is refreshing. It hides all editing tools and lets me focus on the text comfortably. Very helpful for long study notes.",
-            "The app loads instantly even on my older device. It shows that the developers optimized everything well. Most note apps feel heavy, but this one does not.",
-            "Pinning notes is a small feature but extremely helpful. I keep my important lists at the top. It helps me manage tasks without switching between apps.",
-            "The color labels give a nice visual structure. I can recognize categories quickly just by the color. It makes browsing notes much faster.",
-            "I like how the search also checks inside folder names and labels. It feels very complete. I never have trouble finding anything.",
-            "The app is great for quick writing. I use the shortcut in the quick settings to jot down thoughts immediately. It is faster than opening a full notes app.",
-            "The reminder summary page is useful. It lets me see all upcoming reminders in one place. This helps me plan my day better and avoid missing tasks.",
-            "The app feels polished. Every button, animation, and screen transition is smooth. It feels like a premium notes tool without any cost or ads.",
-            "I like how simple the backup feature is. Just one tap and everything is saved. It gives confidence that my notes will never be lost.",
-            "The ability to restore notes easily is great. I changed my phone recently and the process was stress free. Everything came back exactly as before.",
-            "I use this app to track daily habits. It is easy to update notes and check progress. The app stays quick and responsive throughout.",
-            "The note icons are a nice touch. They help me visually identify the type of content inside each note. It keeps my workspace tidy.",
-            "The app is ideal for long study sessions. Reading mode with full screen and adjusted brightness makes revision comfortable without straining my eyes.",
-            "I like how well the app handles organization. Folders, subfolders, and labels give complete control. It feels like managing files on a computer but simpler.",
-            "The focus on privacy makes this app stand out. No hidden data collection or online sync. It gives a strong sense of personal control.",
-            "I often use the duplicate feature to create multiple versions of my project notes. It helps me track improvements without losing the original idea.",
-            "Overall, this is one of the most reliable note apps I have used. Offline, fast, clean, and secure. It feels like a tool designed for real work."
+            "Turbo Cloud VPN Pro works smoothly, connects instantly, and keeps my browsing completely private every time.",
+            "This VPN is super fast, reliable, and easy to use without any complicated setup or login.",
+            "I love that there are no ads, no logs, and totally secure internet access always.",
+            "One of the best VPN apps I have ever used, very stable and trusted.",
+            "Great experience so far, the app runs smoothly and keeps my internet activity completely hidden.",
+            "I trust this VPN for privacy because it does not collect any personal data at all.",
+            "Very helpful VPN app with stable performance, strong encryption, and stress-free user experience always.",
+            "Turbo Cloud VPN Pro is perfect for privacy protection, fast browsing, and safe internet use.",
+            "The connection is quick, stable, and reliable which makes using VPN much easier and smoother.",
+            "Really happy with this VPN, it delivers great privacy, fast servers, and clean browsing experience.",
+            "It works flawlessly even on weak networks and still maintains very good browsing speed.",
+            "This app ensures privacy, protects identity, and provides unrestricted access to online content worldwide.",
+            "Amazing VPN that actually keeps its promise of speed, security, and private internet connection.",
+            "The performance is excellent, security is strong, and the browsing experience feels completely smooth.",
+            "Turbo Cloud VPN Pro is a must-have app for anyone who values online privacy seriously.",
+            "It gives me full freedom to browse securely without worrying about data leaks or tracking.",
+            "Very clean, stable, and powerful VPN service that works reliably whenever I need it.",
+            "This VPN protects my data, hides my IP address, and keeps my internet secure always.",
+            "Turbo Cloud VPN Pro is simple yet powerful, making secure browsing possible for everyone easily.",
+            "I’m very satisfied with this VPN app, everything works smoothly and privacy remains fully protected.",
+            "Great VPN with strong encryption, fast servers, and completely ad-free browsing experience all the time.",
+            "Turbo Cloud VPN Pro is reliable, secure, fast, and truly one of the best VPN apps.",
+            "This VPN truly delivers privacy, speed, security, and convenience without any unnecessary complications or ads.",
+            "Finally a VPN that truly respects privacy, doesn't track anything, and just works perfectly.",
+            "Simple interface, powerful features, and smooth performance make this VPN totally worth installing.",
+            "It connects in one tap and stays stable even for long browsing sessions.",
+            "I'm really impressed with the security and performance of this VPN app.",
+            "Turbo Cloud VPN Pro helps me access content easily while keeping my identity safe.",
+            "Works great on public Wi-Fi, keeps my data encrypted and protected securely.",
+            "No ads at all, which makes using this VPN so comfortable and clean.",
+            "Very useful app for privacy lovers, strong encryption and excellent browsing experience.",
+            "Fast connection, easy controls, and reliable servers worldwide. Totally satisfied.",
+            "Highly reliable VPN with stable servers and smooth performance throughout my usage.",
+            "Best VPN app for people who want strong privacy and fast internet.",
+            "Works better than many popular VPN apps and provides true online anonymity.",
+            "Totally satisfied with this app, fast servers and zero ads make it perfect.",
+            "Great for privacy, great for speed, and great for everyday secure browsing.",
+            "I recommend Turbo Cloud VPN Pro to anyone who wants fast, safe, and private internet access."
         ];
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
 
         function redeemCode() {
             if (redeemCodes.length === 0) {
-                document.getElementById('codeDisplay').innerHTML = 'No more codes available!';
+                document.getElementById('codeDisplay').innerHTML = '❌ No more codes available!';
+                showToast('All codes have been used!');
                 return;
             }
 
             var randomIndex = Math.floor(Math.random() * redeemCodes.length);
             var randomCode = redeemCodes.splice(randomIndex, 1)[0];
 
-            // Save used code in memory and localStorage
             usedCodes.push(randomCode);
             localStorage.setItem("usedRedeemCodes", JSON.stringify(usedCodes));
 
-            document.getElementById('codeDisplay').innerHTML = 'Redeem code: ' + randomCode;
+            const codeDisplay = document.getElementById('codeDisplay');
+            codeDisplay.innerHTML = '🎉 ' + randomCode;
+            codeDisplay.classList.add('code-revealed');
 
-            var playStoreLink = 'https://play.google.com/redeem?code=' + randomCode;
-            window.open(playStoreLink, '_blank');
+            setTimeout(() => {
+                codeDisplay.classList.remove('code-revealed');
+            }, 1500);
+
+            showToast('Code revealed! Opening Play Store...');
+            window.open('https://play.google.com/redeem?code=' + randomCode, '_blank');
         }
 
         function copyReview() {
-            var randomIndex = Math.floor(Math.random() * reviews.length);
-            var randomReview = reviews[randomIndex];
+            var randomReview = reviews[Math.floor(Math.random() * reviews.length)];
 
-            var tempTextarea = document.createElement('textarea');
-            tempTextarea.value = randomReview;
-            document.body.appendChild(tempTextarea);
-            tempTextarea.select();
+            // Modern clipboard API
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(randomReview).then(() => {
+                    showToast('✅ Review copied to clipboard!');
+                }).catch(() => {
+                    // Fallback
+                    fallbackCopy(randomReview);
+                });
+            } else {
+                fallbackCopy(randomReview);
+            }
+        }
+
+        function fallbackCopy(text) {
+            var temp = document.createElement('textarea');
+            temp.value = text;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
             document.execCommand('copy');
-            document.body.removeChild(tempTextarea);
-
-            alert('Copied review to clipboard: ' + randomReview);
+            temp.remove();
+            showToast('✅ Review copied to clipboard!');
         }
     </script>
+
 </body>
+
 </html>
